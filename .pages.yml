@@ -29,6 +29,7 @@ content:
           time: true
           timezone: UTC
           step: 60
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
       - name: body
         label: 正文
         type: rich-text
