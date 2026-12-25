@@ -1,0 +1,35 @@
+media:
+  input: static/uploads/updates
+  output: /uploads/updates
+
+content:
+  - name: updates
+    label: 动态
+    type: collection
+    path: content/updates
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    subfolders: false
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}-{primary}.md"
+    create:
+      label: 发动态
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 时间（UTC）
+        type: date
+        required: true
+        options:
+          time: true
+          timezone: UTC
+          step: 60
+      - name: body
+        label: 正文
+        type: rich-text
+        required: true

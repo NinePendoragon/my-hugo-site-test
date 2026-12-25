@@ -1,0 +1,20 @@
+{{ define "main" }}
+    {{ $paginator := .Paginate .RegularPages.ByDate.Reverse }}
+    <main class="post">
+        <h1>{{ .Title }}</h1>
+        {{ .Content }}
+        {{ range $paginator.Pages }}
+            <hr>
+            <article>
+                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+                    {{ .Date.Format "2006-01-02" }}
+                </time>
+                <div class="post-content">{{ .Content }}</div>
+            </article>
+        {{ else }}
+            <p>还没有动态。</p>
+        {{ end }}
+        {{ partial "pagination-list.html" . }}
+    </main>
+{{ end }}

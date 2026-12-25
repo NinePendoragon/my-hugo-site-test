@@ -1,7 +1,9 @@
 +++
 title = "通过源码安装Geant4"
 tags = ["Geant4"]
+toc = true
 date = "2025-06-21"
+aliases = ["/posts/geant4_installation/", "/posts/test-1/"]
 +++
 
 今天拿我师兄的Geant4模拟在mac运行又运行不了了，折腾后发现似乎要重装Geant4。虽然Geant4我不会用，但是安装Geant4我还是蛮有经验的！我在ubuntu、arch、mac上都多次安装过Geant4，所以趁这个机会，就把安装Geant4作为我的第一篇帖子吧。
@@ -25,15 +27,16 @@ date = "2025-06-21"
 - Homebrew 4.5.8
 ### 总结
 为了省流，我把总结放在前面，我自己安装时候的记录放在了后面。
-#### 1. **下载Geant4源码和相关依赖；**
+#### 1. **下载Geant4源码和相关依赖**
 
 在Geant4官网[https://geant4.web.cern.ch/](https://geant4.web.cern.ch/)主页的Download内下载"Source code"(我下载的是"tar")，还有"Datasets"下的所有数据。
-相关依赖我能记得的只有qt5、cmake了，qt需要安装码？先就安装这三个吧。不过看到有大佬安装提到了CLHEP，我不清楚这个是否需要安装，去可能是CLHEP的[wiki](https://www.hep.ucl.ac.uk/pbt/wiki/Software/Geant4/Installation/CLHEP)上看了一眼，似乎不是必须要手动安装的？总之安装一下也无妨。打开终端，
+相关依赖我能记得的只有qt5、cmake了，qt需要安装吗？先就安装这三个吧。xerces-c是GDML的依赖，因为我后面开启了GDML，如果不开启的话应该不需要安装xerces-c。不过看到有大佬安装提到了CLHEP，我不清楚这个是否需要安装，去可能是CLHEP的[wiki](https://www.hep.ucl.ac.uk/pbt/wiki/Software/Geant4/Installation/CLHEP)上看了一眼，似乎不是必须要手动安装的？总之安装一下也无妨。打开终端，
 ```zsh
 brew install cmake
 brew install clhep
 brew install qt
 brew install qt5
+brew install xerces-c
 ```
 然后解压下载的源码。这里我把源码解压到主目录下新建的文件夹Geant4中。
 ```zsh
@@ -909,3 +912,8 @@ export PATH="/opt/homebrew/opt/qt@5/bin${PATH:+:}$PATH"
 source ~/Geant4/G4_install/bin/geant4.sh
 ```
 注释掉的几行对未来可能有帮助，我就留下来。
+
+***
+
+## 虚拟机
+[https://extra.lp2ib.in2p3.fr/G4/](https://extra.lp2ib.in2p3.fr/G4/)，下载之后用VMware打开就行，用户名和密码还有其他相关内容请看[README](https://extra.lp2ib.in2p3.fr/G4/Readme/)。

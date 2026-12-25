@@ -1,59 +1,188 @@
+baseurl      = "https://asagi.moe/"
+title        = "My Blog"
+languageCode = "zh-cn"
+theme        = "hello-friend-ng"
 
-baseURL = "https://ninependoragon.xyz/"
-title = "Nine_Pendoragon"
-themesDir = "themes"
-theme = "hugo-theme-m10c"
 
-
-[pagination]
-  pagerSize = 8
-
-[menu]
-  [[menu.main]]
-    identifier = "home"
-    name = "Home"
-    url = "/"
-    weight = 1
-  [[menu.main]]
-    identifier = "tags"
-    name = "Tags"
-    url = "/tags/"
-    weight = 2
-  [[menu.main]]
-    identifier = "about"
-    name = "About"
-    url = "/about/"
-    weight = 3
-
+#paginate     = 10
+[pagination] #每一页显示多少篇帖子
+    pagerSize = 10
 
 [params]
-  author = "Nine_Pendoragon"
-  description = "磨刀不误砍柴工"
-  avatar = "avatar.jpg"
-  menu_item_separator = " - "
+  dateform        = "Jan 2, 2006"
+  dateformShort   = "Jan 2"
+  dateformNum     = "2006-01-02"
+  dateformNumTime = "2006-01-02 15:04"
+
+  # Show table of contents at the top of your posts (defaults to false)
+  # Alternatively, add this param to post front matter for specific posts
+  # toc = true
+
+  # Subtitle for home
+  homeSubtitle = "Nine_Pendoragon's blog"
+
+  # Set disableReadOtherPosts to true in order to hide the links to other posts.
+  disableReadOtherPosts = false
+
+  # Enable sharing buttons, if you like
+  enableSharingButtons = false
+  
+  # Show a global language switcher in the navigation bar
+  enableGlobalLanguageMenu = false
+
+  # Metadata mostly used in document's head
+  description = "My new homepage or blog"
+  keywords = "homepage, blog"
+  images = []
+
+  [params.author]
+    name = "Nine_Pendoragon"
+  [params.footer]
+    trademark = 2025
+    rss = true
+    copyright = true
+    author = true
+
+    topText = []
+    bottomText = [
+      "Powered by <a href=\"http://gohugo.io\">Hugo</a>",
+      "Made with &#10084; by <a href=\"https://github.com/rhazdon\">Djordje Atlialp</a>"
+    ]
+
+  # Uncomment this if you want a portrait on your start page
+  #
+   [params.portrait]
+     path     = "/avatar.jpg"
+     alt      = "Portrait"
+     maxWidth = "150px"
+
+
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #  
+  # Addon: Utteranc.es
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # Utteranc.es is a lightweight comments widget built on GitHub issues.
+  # See https://utteranc.es/ for documentation
+  # Uncomment this to enable Utteranc.es.
+  #
+   [params.utterances]
+  #   Your GitHub repository
+  
+     repository = "NinePendoragon/my-hugo-site-test"
+  
+  #   label used for GitHub issues
+  
+     label      = "comment"
+  # 
+  #   Blog Post <-> Issue mapping. This parameter is optional. Possible values are:
+  #      - pathname
+  #      - url
+  #      - title
+  #      - og:title
+  #      - issue number
+  #      - specific term
+  #
+     issueTerm  = "pathname"
+  #
+  #   Theme used: possible values are:
+  #      - github-light
+  #      - github-dark
+  #      - preferred-color-scheme
+  #      - github-dark-orange
+  #      - icy-dark
+  #      - dark-blue
+  #      - photon-dark
+  #      - boxy-light
+  #      - gruvbox-dark
+  #
+     theme      = "github-light"
+  #
+
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #  
+  # Addon: Social icons
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #
+
   [[params.social]]
-    icon = "brand-github"
-    name = "Github"
-    url = "https://github.com/NinePendoragon"
+    name = "github"
+    url  = "https://github.com/NinePendoragon"
+
   [[params.social]]
-    icon = "brand-bilibili"
-    name = "bilibili"
-    url = "https://b23.tv/5W03nDb"
+    name = "bilibili"   #在svg.html里面添加bilibili的icon
+    url  = "https://b23.tv/Aq8DgyY"
 
 
-  #Green theme
-  [params.style]
-    darkestColor = "#495e57"
-    darkColor = "#45474b"
-    lightColor = "#afbac4"
-    lightestColor = "#ffffff"
-    primaryColor = "#ecb027"
 
-  #[params.style]
-  #  darkestColor = "#3674B5"
-  #  darkColor = "#578FCA"
-  #  lightColor = "#F5F0CD"
-  #  lightestColor = "#FADA7A"
-  #  parimaryColor = "#57cc8a"
+  [params.logo]
+    logoMark     = ">"
+    logoText     = "$ cd /home/"
+    logoHomeLink = "/"
+    # Set true to remove the logo cursor entirely.
+    # logoCursorDisabled = false
+    # Set to a valid CSS color to change the cursor in the logo.
+     logoCursorColor    = "#ff8b53"
+    # Set to a valid CSS time value to change the animation duration, "0s" to disable.
+    # logoCursorAnimate  = "2s"
+    # Append the current url pathname to logoText 
+    # logoCursorPathname = true
 
- 
+
+[taxonomies]
+    category = "blog"
+    tag      = "tags"
+    series   = "series"
+
+
+
+[languages]
+  [languages.zh]
+    languageName = "简体中文"
+    weight    = 1
+    copyright = '<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
+  [languages.zh.params]
+    subtitle  = "Hello Friend NG Theme"
+
+  [languages.en]
+    weight      =2
+    title = "I'm Nine_Pendoragon"
+    keywords = ""
+    copyright = '<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
+
+    readOtherPosts = "Read other posts"
+
+  [languages.en.params]
+    subtitle  = "Nine_Pendoragon's blog"
+
+    [languages.en.params.logo]
+      logoText = "@Nine_Pendoragon$"
+      logoHomeLink = "/"
+    # or
+    #
+    # path = "/img/your-example-logo.svg"
+    # alt = "Your example logo alt text"
+
+
+
+  # And you can even create generic menu
+  [[menu.main]]
+    identifier = "blog"
+    name       = "Blog"
+    url        = "/posts"
+  [[menu.main]]
+    identifier = "tags"
+    name       = "Tags"
+    url        = "/tags"
+  [[menu.main]]
+    identifier = "about"
+    name       = "About"
+    url        = "/about"
+  [[menu.main]]
+    identifier = "tools"
+    name       = "Tools"
+    url        = "/tools"
+
+  [[menu.main]]
+    identifier = "友链"
+    name       = "友链"
+    url        = "/Flink"
